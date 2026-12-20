@@ -13,3 +13,4 @@ ignore = ["RUF001"]  # full-width CJK punctuation in the sentence splitter is in
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
