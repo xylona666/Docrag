@@ -1,0 +1,24 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: docrag
+      POSTGRES_PASSWORD: docrag
+      POSTGRES_DB: docrag
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docrag"]
+      interval: 2s
+      retries: 30
+
+  api:
+    build: .
+    ports: ["8000:8000"]
+    env_file: [{ path: .env, required: false }]
+    environment:
+      DATABASE_URL: postgresql://docrag:docrag@db:5432/docrag
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  pgdata:
